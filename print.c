@@ -37,10 +37,10 @@ void print(const char *fmt, ...) {
         }
     }
     va_list args;
-    va_start(args, total);
+    va_start(args, fmt);
 
     int fspec = 0;
-    char *fmt_r = malloc(sizeof(char *) * REG_SIZE);
+    char *fmt_r = (char *)malloc(sizeof(char *) * REG_SIZE);
     while(*fmt) {
         if(*fmt == '%') {
             fspec++;
@@ -57,7 +57,7 @@ void print(const char *fmt, ...) {
                     asprintf(&fmt_r, "%s%d", fmt_r, va_arg(args, unsigned int));
                     break;
                 case 'f':
-                    asprintf(&fmt_r, "%s%f", fmt_r, va_arg(args, float));
+                    asprintf(&fmt_r, "%s%f", fmt_r, va_arg(args, double));
                     break;
                 case 'd':
                     asprintf(&fmt_r, "%s%f", fmt_r, va_arg(args, double));
@@ -66,22 +66,22 @@ void print(const char *fmt, ...) {
                     asprintf(&fmt_r, "%s%Lf", fmt_r, va_arg(args, long double));
                     break;
                 case 'c':
-                    asprintf(&fmt_r, "%s%c", fmt_r, va_arg(args, char));
+                    asprintf(&fmt_r, "%s%c", fmt_r, va_arg(args, int));
                     break;
                 case 'C':
-                    asprintf(&fmt_r, "%s%c", fmt_r, va_arg(args, unsigned char));
+                    asprintf(&fmt_r, "%s%c", fmt_r, va_arg(args, int));
                     break;
                 case 'l':
-                    asprintf(&fmt_r, "%s%l", fmt_r, va_arg(args, long));
+                    asprintf(&fmt_r, "%s%ld", fmt_r, va_arg(args, long));
                     break;
                 case 'L':
                     asprintf(&fmt_r, "%s%lu", fmt_r, va_arg(args, unsigned long));
                     break;
                 case 'x':
-                    asprintf(&fmt_r, "%s%d", fmt_r, va_arg(args, short));
+                    asprintf(&fmt_r, "%s%d", fmt_r, va_arg(args, int));
                     break;
                 case 'X':
-                    asprintf(&fmt_r, "%s%hu", fmt_r, va_arg(args, unsigned short));
+                    asprintf(&fmt_r, "%s%u", fmt_r, va_arg(args, unsigned int));
                     break;
                 case 's':
                     asprintf(&fmt_r, "%s%s", fmt_r, va_arg(args, char *));

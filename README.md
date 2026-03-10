@@ -77,3 +77,27 @@ int main() {
     print("List: %v\n", vec); // print the cusstom struct with a registered specifier
 }
 ```
+
+### C++ Support
+
+The library now supports C++ compilation! The headers include `extern "C"` linkage for seamless integration with C++ projects.
+
+```cpp
+#include "print.h"
+#include <iostream>
+
+int main() {
+    // Use the library from C++
+    print("Hello from %s! Number: %i\n", "C++", 42);
+
+    // Mix with C++ iostream
+    std::cout << "Standard C++: ";
+    print("Custom print: %f\n", 3.14159);
+
+    return 0;
+}
+```
+
+Compile with: `g++ -o program program.cpp print.c`
+
+See `example.cpp` for a complete demonstration including custom struct formatting.

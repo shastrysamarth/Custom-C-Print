@@ -3,6 +3,9 @@
 #ifndef PRINT_H
 #define PRINT_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,5 +21,9 @@ extern char *(*function_registry[])(void *);
 
 void register_fmt(char type, char *(*func)(void *));
 void print(const char *fmt, ...);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
